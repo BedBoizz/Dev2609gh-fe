@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <h1>Học inline event</h1>
+        <button onclick="alert('Bạn đã nhấp vào nút')">click me</button>
+        <button onclick="alert('Bạn đã nhấp vào nút')">click me</button>
+        <button onclick="alert('Bạn đã nhấp vào nút')">click me</button>
+        <button onclick="alert('Bạn đã nhấp vào nút')">click me</button>
+        <button onclick="alert('Bạn đã nhấp vào nút')">click me</button>
+        <button
+            onclick="
+                alert('Bạn đã nhấp vào nút');
+                alert('Bạn đã nhấp lần 2');
+            "
+        >
+            click me
+        </button>
+        <button ondblclick="alert('Bạn đã nhấp chuột 2 lần')">
+            Click 2 lần
+        </button>
+
+        <div
+            onmousemove="this.style.backgroundColor = 'yellow'"
+            onmouseleave="this.parentElement.style.backgroundColor = 'red'"
+        >
+            Di chuyển con trỏ qua đây
+        </div>
+
+        <input type="text" onkeypress="alert('Bạn đã nhấn 1 phím')" />
+    </body>
+</html>

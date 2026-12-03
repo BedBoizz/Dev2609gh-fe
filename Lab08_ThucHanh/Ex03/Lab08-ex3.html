@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lab08-3: Sự kiện và form</title>
+        <link rel="stylesheet" href="./style.css" />
+    </head>
+    <body>
+        <h1>Thông tin</h1>
+        <form action="" id="form">
+            <div class="row">
+                <label for="txtName">Name</label>
+                <input type="text" id="txtName" placeholder="Nhập tên vào" />
+                <div id="count">0 ký tự</div>
+            </div>
+
+            <div class="row">
+                <label>Giới tính</label>
+
+                <input
+                    type="radio"
+                    name="gioiTinh"
+                    id="gtNam"
+                    value="nam"
+                    checked
+                />
+                <label for="gtNam">Nam</label>
+
+                <input type="radio" name="gioiTinh" id="gtNu" value="Nữ" />
+                <label for="gtNu">Nữ</label>
+
+                <input type="radio" name="gioiTinh" id="gtKhac" value="Khác" />
+                <label for="gtKhac">Giới tính khác</label>
+            </div>
+
+            <div class="row">
+                <label>Sở thích</label>
+                <input
+                    type="checkbox"
+                    name="chkSothich"
+                    id="bd"
+                    value="Bóng đá"
+                    checked
+                />
+                <label for="bd">Đá bóng</label>
+
+                <input
+                    type="checkbox"
+                    name="chkSothich"
+                    id="bl"
+                    value="Bơi lội"
+                />
+                <label for="bl">Bơi lội</label>
+
+                <input
+                    type="checkbox"
+                    name="chkSothich"
+                    id="bc"
+                    value="Bóng chuyền"
+                />
+                <label for="bc">Bóng chuyền</label>
+            </div>
+
+            <div class="btn">
+                <button type="submit">Lấy thông tin</button>
+                <button type="button" id="btnChange">Thay đổi tên</button>
+            </div>
+        </form>
+        <div id="ketQua"></div>
+        <!-- js -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="./app.js"></script>
+    </body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lab08-5: Ứng dụng Todo List</title>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <link rel="stylesheet" href="./style.css" />
+    </head>
+    <body>
+        <div class="app">
+            <h1>Todo list</h1>
+            <div class="add-box">
+                <input
+                    type="text"
+                    id="txt-new"
+                    placeholder="Nhập công việc bạn muốn làm"
+                />
+                <button id="btn-add">Thêm</button>
+            </div>
+
+            <ul id="list"></ul>
+
+            <p class="start"><span id="count">0</span> việc chưa xong</p>
+
+            <div class="filters">
+                <button data-filter="all" class="active">Tất cả</button>
+                <button data-filter="active">Chưa xong</button>
+                <button data-filter="done">Đã xong</button>
+
+                <button id="btn-clear">Xoá các công việc đã xong</button>
+            </div>
+        </div>
+
+        <!-- js -->
+        <script src="./app.js"></script>
+    </body>
+</html>

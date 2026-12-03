@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lab08-6: Kiểm tra dữ liệu form đăng ký (Form Validation)</title>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <link rel="stylesheet" href="./style.css" />
+    </head>
+    <body>
+        <form id="regForm" novalidate>
+            <!-- Họ và tên -->
+            <h1>Đăng ký tài khoản</h1>
+            <div>
+                <input
+                    type="text"
+                    name="hoTen"
+                    placeholder="Họ và tên"
+                    data-msg="Họ tên tối thiểu 3 ký tự"
+                />
+                <span class="error"></span>
+            </div>
+
+            <!-- Điền email -->
+            <div>
+                <input
+                    type="text"
+                    name="email"
+                    id="email"
+                    placeholder="devmaster@gmai.com"
+                    data-msg="Email không hợp lệ"
+                />
+
+                <span class="error"></span>
+            </div>
+
+            <!-- Nhập sdt -->
+            <div>
+                <input
+                    type="text"
+                    name="sdt"
+                    id="sdt"
+                    placeholder="012345678"
+                    data-msg="Số điện thoại không hợp lệ"
+                />
+
+                <span class="error"></span>
+            </div>
+            <!-- Nhập mật khẩu -->
+            <div>
+                <input
+                    type="password"
+                    name="mk"
+                    id="mk"
+                    placeholder="Mật khẩu"
+                    data-msg="Mật khẩu chưa đủ mạnh"
+                />
+                <span class="error"></span>
+                <button type="button" class="toggle-pw" data-target="#mk">
+                    Hiện
+                </button>
+                <div class="strength-track">
+                    <div id="strengthBar"></div>
+                </div>
+            </div>
+
+            <!-- Nhập mật khẩu lần 2 -->
+            <div>
+                <input
+                    type="password"
+                    name="mk2"
+                    id="mk2"
+                    placeholder="Nhập mật khẩu lần 2"
+                    data-msg="Mật khẩu chưa đủ mạnh"
+                />
+                <span class="error"></span>
+                <button type="button" class="toggle-pw" data-target="#mk2">
+                    Hiện
+                </button>
+
+                <div id="strengthBar"></div>
+            </div>
+
+            <label
+                ><input
+                    type="checkbox"
+                    name="dieuKhoan"
+                    data-msg="Bạn cần đồng ý điều khoản"
+                /><span class="error"></span>
+                Tôi đồng ý điều khoản
+            </label>
+
+            <button type="submit">Đăng ký</button>
+        </form>
+        <div id="success" style="display: none"></div>
+
+        <!-- js -->
+        <script src="./app.js"></script>
+    </body>
+</html>

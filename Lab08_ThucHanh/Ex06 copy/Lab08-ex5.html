@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lab08-7: Bảng sản phẩm - Tìm kiếm, lọc, sắp xếp</title>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <link rel="stylesheet" href="./style.css" />
+    </head>
+    <body>
+        <h2>Danh sách sản phẩm</h2>
+
+        <!-- Thanh công cụ: ô tìm kiếm + danh mục + nút đặt lại -->
+        <div class="toolbar">
+            <input type="text" id="search" placeholder="Tìm theo tên..." />
+            <select name="" id="category">
+                <option value="">Tất cả</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Phụ kiện">Phụ kiện</option>
+                <option value="Màn hình">Màn hình</option>
+            </select>
+            <button id="reset">Đặt lại</button>
+        </div>
+
+        <!-- Nơi hiển thị "Tìm thấy x sản phẩm" -->
+        <p id="count"></p>
+
+        <table id="tbl">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <!-- data-key cho JS biết cột nào đang được sắp xếp -->
+                    <th class="sortable" data-key="name">Tên sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th class="sortable" data-key="price">Giá (đ)</th>
+                    <th>Tồn kho</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- data-price: lưu giá dạng SỐ để sắp xếp đúng (không sắp theo chuỗi) 
+                     data-category: dùng để lọc theo danh mục
+                     data-stock: số tồn kho, dùng để đánh dấu "Hết hàng"
+                 -->
+                <tr
+                    data-id="1"
+                    data-category="Laptop"
+                    data-price="15000000"
+                    data-stock="10"
+                >
+                    <td>1</td>
+                    <td class="name">Laptop Dell Inspiron</td>
+                    <td>Laptop</td>
+                    <td class="price"></td>
+                    <td class="stock">10</td>
+                </tr>
+
+                <tr
+                    data-id="2"
+                    data-category="Phụ kiện"
+                    data-price="350000"
+                    data-stock="25"
+                >
+                    <td>2</td>
+                    <td class="name">Chuột Logitech M331</td>
+                    <td>Phụ kiện</td>
+                    <td class="price"></td>
+                    <td class="stock">25</td>
+                </tr>
+
+                <tr
+                    data-id="3"
+                    data-category="Phụ kiện"
+                    data-price="500000"
+                    data-stock="15"
+                >
+                    <td>3</td>
+                    <td class="name">Bàn phím DareU EK87</td>
+                    <td>Phụ kiện</td>
+                    <td class="price"></td>
+                    <td class="stock">15</td>
+                </tr>
+
+                <tr
+                    data-id="4"
+                    data-category="Màn hình"
+                    data-price="3200000"
+                    data-stock="8"
+                >
+                    <td>4</td>
+                    <td class="name">Màn hình LG 24 inch</td>
+                    <td>Màn hình</td>
+                    <td class="price"></td>
+                    <td class="stock">8</td>
+                </tr>
+
+                <tr
+                    data-id="5"
+                    data-category="Phụ kiện"
+                    data-price="200000"
+                    data-stock="0"
+                >
+                    <td>5</td>
+                    <td class="name">USB Kingston 64GB</td>
+                    <td>Phụ kiện</td>
+                    <td class="price"></td>
+                    <td class="stock">0</td>
+                </tr>
+
+                <tr
+                    data-id="6"
+                    data-category="Laptop"
+                    data-price="12500000"
+                    data-stock="6"
+                >
+                    <td>6</td>
+                    <td class="name">Laptop Asus Vivobook</td>
+                    <td>Laptop</td>
+                    <td class="price"></td>
+                    <td class="stock">6</td>
+                </tr>
+
+                <tr
+                    data-id="7"
+                    data-category="Màn hình"
+                    data-price="4800000"
+                    data-stock="4"
+                >
+                    <td>7</td>
+                    <td class="name">Màn hình Samsung 27 inch</td>
+                    <td>Màn hình</td>
+                    <td class="price"></td>
+                    <td class="stock">4</td>
+                </tr>
+
+                <tr
+                    data-id="8"
+                    data-category="Phụ kiện"
+                    data-price="1200000"
+                    data-stock="12"
+                >
+                    <td>8</td>
+                    <td class="name">Tai nghe Sony WH-CH520</td>
+                    <td>Phụ kiện</td>
+                    <td class="price"></td>
+                    <td class="stock">12</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Thông báo rỗng, mặc định ẩn -->
+        <p id="empty" style="display: none">Không có sản phẩm phù hơp</p>
+        <!-- js -->
+        <script src="./app.js"></script>
+    </body>
+</html>

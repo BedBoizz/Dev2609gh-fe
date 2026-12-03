@@ -1,0 +1,72 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.toolbar input {
+    flex: 1;
+    padding: 6px;
+}
+.toolbar select,
+.toolbar button {
+    padding: 6px 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+th {
+    background: #e8f0e0;
+}
+
+/* Cột có thể sắp xếp: con trỏ bàn tay để gợi ý click được */
+th.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Mũi tên ▲ ▼ dùng ::after, JS chỉ cần đổi class asc/desc */
+th.asc::after {
+    content: " ▲";
+}
+th.desc::after {
+    content: " ▼";
+}
+
+/* Hover: làm nổi bật dòng */
+#tbl tbody tr:hover {
+    background: #fff7d6;
+}
+
+/* Hết hàng: nền đỏ nhạt (đặt SAU hover để vẫn thấy hiệu ứng thì dùng thêm dòng dưới) */
+#tbl tbody tr.out-of-stock {
+    background: #fdecea;
+}
+#tbl tbody tr.out-of-stock:hover {
+    background: #f9d0cb;
+}
+
+.badge {
+    background: #d93025;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+#empty {
+    color: #d93025;
+    font-style: italic;
+}

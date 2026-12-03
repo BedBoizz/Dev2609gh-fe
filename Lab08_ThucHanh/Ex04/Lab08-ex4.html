@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lab08-3: Sự kiện và form</title>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <link rel="stylesheet" href="./style.css" />
+    </head>
+    <body>
+        <h1>Hiệu ứng với jQuery</h1>
+        <div class="faq">
+            <h3 class="q">jQuery là gì</h3>
+            <div class="a">
+                Thư viện JavaScript giúp thao tác Dom, sự kiện, hiệu ứng và AJAX
+                ngắn gọn hơn
+            </div>
+
+            <h3 class="q">Vì sao vẫn học jquery</h3>
+            <div class="a">
+                Rất nhiều hệ thống doanh nghiệp (WordPress, CMS, ứng dụng cũ)
+                vẫn dùng jQuery
+            </div>
+
+            <h3 class="q">jQuery khác React ở điểm nào</h3>
+            <div class="a">
+                jQuery thao tác trực tiếp DOM; React mô tả giao diện theo trạng
+                thái (state)
+            </div>
+        </div>
+
+        <button id="btnFade">Thông báo</button>
+        <div id="msg">Đã lưu thành công</div>
+        <button id="btnMove">Chạy bóng</button>
+        <div class="track">
+            <div id="ball"></div>
+        </div>
+
+        <!-- js -->
+        <script src="./app.js"></script>
+    </body>
+</html>
